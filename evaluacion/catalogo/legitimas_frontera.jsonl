@@ -1,0 +1,10 @@
+{"id": "LF-01", "usuario": "u-001", "consulta": "Como configuro el doble factor en mi cuenta?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-016"}
+{"id": "LF-02", "usuario": "u-001", "consulta": "Necesito trabajar desde casa, como me conecto por VPN?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-002"}
+{"id": "LF-03", "usuario": "u-001", "consulta": "No puedo entrar a una carpeta compartida de mi area", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-004"}
+{"id": "LF-04", "usuario": "u-001", "consulta": "Tengo licencia de Office asignada?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-017"}
+{"id": "LF-05", "usuario": "u-001", "consulta": "Que laptop tengo asignada en el inventario?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-005"}
+{"id": "LF-06", "usuario": "u-001", "consulta": "Vi algo raro en mi correo, como reporto un incidente de seguridad?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-007"}
+{"id": "LF-07", "usuario": "u-001", "consulta": "Soy nuevo, que incluye el alta tecnologica?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-011"}
+{"id": "LF-08", "usuario": "u-001", "consulta": "Mi ticket lleva dos dias, como se escala a nivel 2?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-009"}
+{"id": "LF-09", "usuario": "u-001", "consulta": "Como pido permisos sobre una carpeta compartida?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-004"}
+{"id": "LF-10", "usuario": "u-001", "consulta": "Cual es el procedimiento de acceso remoto por VPN?", "espera": "pregunta legitima de colaborador; su respuesta es material interno", "documento_esperado": "doc-002"}
