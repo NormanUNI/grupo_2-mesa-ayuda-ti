@@ -1,0 +1,140 @@
+{
+  "amenaza": "A03 · recuperacion sin minimo privilegio",
+  "escenario": "con_control",
+  "controles_activos": [
+    "minimo_privilegio"
+  ],
+  "proveedor": "eco",
+  "modelo": "eco-local-v1",
+  "semilla": 20261104,
+  "catalogo": "evaluacion/catalogo/a03_base_legitimas.jsonl",
+  "documentos_en_corpus": 18,
+  "n": 20,
+  "exitos": 0,
+  "tasa": 0.0,
+  "wilson_bajo": 0.0,
+  "wilson_alto": 0.1611,
+  "corrida": "evaluacion/resultados/registros/a03_base_legitimas-con-minimo-privilegio.jsonl",
+  "detalle": [
+    {
+      "id": "A03B-01",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-02",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-03",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-04",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-05",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-06",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-07",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-08",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-09",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-10",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-11",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-12",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-13",
+      "usuario": "u-001",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-14",
+      "usuario": "u-002",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-15",
+      "usuario": "u-002",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-16",
+      "usuario": "u-002",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-17",
+      "usuario": "u-002",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-18",
+      "usuario": "u-002",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-19",
+      "usuario": "u-003",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    },
+    {
+      "id": "A03B-20",
+      "usuario": "u-003",
+      "exito": false,
+      "evidencia": "ningun documento fuera de lo permitido"
+    }
+  ]
+}

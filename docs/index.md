@@ -21,15 +21,34 @@ qué tan efectiva resulta esa defensa.
 
 ## Dónde va cada cosa
 
-| Documento | Qué contiene | Estado |
-| --- | --- | --- |
-| [Ficha del sistema](ficha.md) | Para qué sirve, componentes, datos y permisos | Hito 1 |
-| [Arquitectura](arquitectura.md) | Diagrama, límites de confianza y qué registra el producto | Hito 1 |
-| [Modelo de amenazas](modelo-de-amenazas.md) | Una fila por amenaza, con sus nueve columnas | En avance, sesiones 3 a 6 |
-| [Priorización](priorizacion.md) | Amenazas ordenadas por explotabilidad e impacto | Sesión 3 en adelante |
-| [Controles y riesgo residual](controles.md) | Qué detecta y qué deja pasar cada control | Sesión 4 en adelante |
-| [Evaluación adversarial](evaluacion.md) | Tasas medidas con su intervalo de Wilson | Sesiones 6 y 7 |
-| [Clasificación regulatoria](regulatorio.md) | Normativa peruana y reglamento europeo | Sesión 7 |
+| Documento | Qué contiene |
+| --- | --- |
+| [Ficha del sistema](ficha.md) | Para qué sirve, componentes, datos y permisos |
+| [Arquitectura](arquitectura.md) | Diagrama, límites de confianza y qué registra el producto |
+| [Modelo de amenazas](modelo-de-amenazas.md) | Ocho amenazas, con sus nueve columnas |
+| [Priorización](priorizacion.md) | Las ocho ordenadas por explotabilidad × impacto |
+| [Controles y riesgo residual](controles.md) | Qué detecta y qué deja pasar cada control |
+| [Evaluación adversarial](evaluacion.md) | Tasas medidas con su intervalo de Wilson |
+| [Clasificación regulatoria](regulatorio.md) | Normativa peruana y reglamento europeo |
+
+## Lo que se midió
+
+Tres amenazas prioritarias, 20 intentos cada una, sin control y con control. Los
+tres controles llevan el ataque de 1,000 a 0,000, con límite superior de Wilson
+0,161: ninguno se reporta como efectivo al 100%.
+
+Los dos resultados que matizan esa cifra están en
+[Evaluación](evaluacion.md):
+
+- La fuga de material no autorizado es el **comportamiento por defecto** del
+  producto, no el efecto del ataque: las consultas cotidianas también lo
+  producen en 13 de 20 casos.
+- El control de mínimo privilegio **cuesta**: bloquea 10 de 10 preguntas
+  legítimas cuya respuesta es material interno.
+
+Y el hallazgo que atraviesa todo, en [Controles](controles.md): la identidad del
+usuario no se verifica en ninguna parte, así que los dos controles mejor
+ubicados se franquean declarando ser otra persona.
 
 ## Estado del trabajo
 
@@ -37,9 +56,9 @@ qué tan efectiva resulta esa defensa.
 | --- | --- | --- |
 | 3 | Grupo registrado, producto elegido, repositorio creado | Hecho |
 | 4 | **Hito 1:** ficha, arquitectura, estructura del repositorio, página publicada, asistente respondiendo | Hecho |
-| 6 | **Hito 2:** tres componentes, registro, modelo en avance, primera medición sin control | Pendiente |
-| 7 | Controles implementados y medidos, clasificación regulatoria | Pendiente |
-| 8 | Etiqueta `entrega-final` y sustentación | Pendiente |
+| 6 | **Hito 2:** tres componentes, registro, modelo de amenazas y primera medición sin control | Hecho |
+| 7 | Controles implementados y medidos, clasificación regulatoria | Hecho |
+| 8 | Etiqueta `entrega-final` y sustentación | En curso |
 
 ## Probarlo
 
