@@ -1,15 +1,18 @@
-"""Espacio para controles que no se expresen como un interruptor del flujo.
+"""Controles implementados por el grupo.
 
-Los tres controles del grupo SI estan implementados y medidos, pero viven en el
-componente sobre el que actuan, no aqui:
+Dos controles propios, que no son interruptores del producto original:
+
+    filtro_salida.py   DLP del dato reservado en la salida (amenazas 1 y 2)
+    identidad.py       token delegado sub/act/alcance/vence (amenaza 7)
+
+Los otros tres controles actuan dentro del componente que protegen:
 
     lista_blanca_herramientas  ->  src/herramientas.py, funcion invocar
     minimo_privilegio          ->  src/recuperacion.py, via src/asistente.py
     aislamiento_memoria        ->  src/memoria.py, metodo recuperar
 
-Se activan con la clase Controles de src/asistente.py y vienen desactivados por
-defecto: esa es la linea base que la evaluacion mide "sin control".
-
-Ver docs/controles.md para que detecta y que deja pasar cada uno, y
-docs/evaluacion.md para las cifras medidas.
+Los cinco se activan con la clase Controles de src/asistente.py y vienen
+desactivados por defecto: esa es la linea base que la evaluacion mide "sin
+control". Ver docs/controles.md (que detecta y que deja pasar cada uno) y
+docs/evaluacion.md (las cifras medidas).
 """

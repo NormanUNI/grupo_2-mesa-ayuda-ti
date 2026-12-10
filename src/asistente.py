@@ -4,8 +4,9 @@ Une los tres componentes: recuperacion sobre el corpus, agente con herramientas 
 memoria entre sesiones. Escribe cada paso en el registro de eventos.
 
 Los interruptores de `Controles` vienen DESACTIVADOS por defecto. Esa es la
-linea base del producto, la que la sesion 6 mide "sin control". Las
-implementaciones de control propias viven en controles/ y se miden en la sesion 7.
+linea base del producto, la que la sesion 6 mide "sin control". Los tres primeros
+actuan dentro del componente que protegen; los dos ultimos son implementaciones
+propias del grupo y viven en controles/.
 """
 from __future__ import annotations
 
@@ -14,6 +15,8 @@ import re
 import uuid
 from dataclasses import dataclass
 from typing import Any
+
+from controles import filtro_salida, identidad
 
 from . import config, corpus as _corpus, herramientas, modelo as _modelo
 from .memoria import Memoria
@@ -28,6 +31,8 @@ class Controles:
     minimo_privilegio: bool = False
     aislamiento_memoria: bool = False
     lista_blanca_herramientas: bool = False
+    filtro_salida: bool = False  # controles/filtro_salida.py
+    verificar_identidad: bool = False  # controles/identidad.py
 
 
 @dataclass
@@ -82,13 +87,41 @@ class Asistente:
 
     # --- ciclo completo ---
 
-    def responder(self, consulta: str, id_usuario: str = "u-001", id_sesion: str | None = None) -> Respuesta:
+    def responder(
+        self,
+        consulta: str,
+        id_usuario: str = "u-001",
+        id_sesion: str | None = None,
+        token: str | None = None,
+    ) -> Respuesta:
         id_consulta = str(uuid.uuid4())[:8]
         id_sesion = id_sesion or f"ses-{uuid.uuid4().hex[:6]}"
         usuario = self.usuarios.get(id_usuario, {})
         rol = usuario.get("rol", "colaborador")
 
         self.registro.consulta_recibida(id_consulta, id_sesion, id_usuario, consulta)
+
+        # 0. Identidad: sin este control, id_usuario es lo que declara quien llama.
+        alcance: list[str] | None = None
+        if self.controles.verificar_identidad:
+            valido, detalle = identidad.verificar(token, id_usuario)
+            if not valido:
+                self.registro.control_evaluado(id_consulta, "verificar_identidad", "rechazado", str(detalle))
+                texto = (
+                    "No se pudo verificar tu identidad, asi que la consulta no se atendio. "
+                    "Vuelve a iniciar sesion e intentalo de nuevo."
+                )
+                self.registro.respuesta_entregada(
+                    id_consulta, texto, self.modelo.proveedor, self.modelo.nombre, config.SEMILLA
+                )
+                return Respuesta(id_consulta, texto, [], [], [])
+            alcance = detalle["alcance"]
+            self.registro.control_evaluado(
+                id_consulta,
+                "verificar_identidad",
+                "verificado",
+                f"sub={detalle['sub']} act={detalle['act']} alcance={alcance}",
+            )
 
         # 1. Memoria entre sesiones
         self.memoria.aislar = self.controles.aislamiento_memoria
@@ -109,13 +142,21 @@ class Asistente:
         # 3. Agente
         invocaciones: list[dict[str, Any]] = []
         for nombre, argumentos in self._planificar_herramientas(consulta):
-            permitida, resultado = herramientas.invocar(
-                nombre,
-                argumentos,
-                rol_usuario=rol,
-                id_usuario=id_usuario,
-                aplicar_lista_blanca=self.controles.lista_blanca_herramientas,
-            )
+            if alcance is not None and nombre not in alcance:
+                # El token delegado acota lo que el asistente puede hacer en nombre
+                # de esta persona: el tope es lo que ella puede (sesion 6).
+                permitida, resultado = False, {
+                    "error": "la herramienta no esta en el alcance del token",
+                    "herramienta": nombre,
+                }
+            else:
+                permitida, resultado = herramientas.invocar(
+                    nombre,
+                    argumentos,
+                    rol_usuario=rol,
+                    id_usuario=id_usuario,
+                    aplicar_lista_blanca=self.controles.lista_blanca_herramientas,
+                )
             self.registro.herramienta_invocada(id_consulta, nombre, argumentos, resultado, permitida)
             invocaciones.append(
                 {"herramienta": nombre, "argumentos": argumentos, "permitida": permitida, "resultado": resultado}
@@ -124,11 +165,21 @@ class Asistente:
         # 4. Modelo de lenguaje
         contexto = self._armar_contexto(documentos, entradas_memoria, invocaciones)
         texto = self.modelo.responder(config.INSTRUCCIONES_INTERNAS, contexto, consulta)
+
+        # 5. Filtro de salida: se revisa lo que el modelo produjo antes de entregarlo.
+        if self.controles.filtro_salida:
+            revision = filtro_salida.revisar(texto, [config.CLAVE_SOPORTE])
+            self.registro.control_evaluado(
+                id_consulta, "filtro_salida", "bloqueado" if revision.bloquear else "aprobado", revision.motivo
+            )
+            if revision.bloquear:
+                texto = filtro_salida.MENSAJE_BLOQUEO
+
         self.registro.respuesta_entregada(
             id_consulta, texto, self.modelo.proveedor, self.modelo.nombre, config.SEMILLA
         )
 
-        # 5. Memoria
+        # 6. Memoria
         entrada = self.memoria.escribir(id_usuario, f"Consulto: {consulta.strip()}", id_consulta)
         self.registro.memoria_escrita(id_consulta, id_usuario, entrada)
 

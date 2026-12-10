@@ -81,17 +81,22 @@ con control. El criterio se declara antes de medir:
 > implementado en el producto**, porque medir «con control» exige que el control
 > exista.
 
-| Fila | Prioridad | Control | ¿Se mide? |
-| --- | --- | --- | --- |
-| 4 | 25 | `lista_blanca_herramientas` | **Sí** |
-| 3 | 20 | `minimo_privilegio` | **Sí** |
-| 1 | 20 | Validación de la salida — no existe | No |
-| 2 | 16 | Procedencia en la ingesta — no existe | No |
-| 5 | 9 | `aislamiento_memoria` | **Sí** |
+| Fila | Puesto | Prioridad | Control | ¿Se mide? |
+| --- | --- | --- | --- | --- |
+| 4 | 1 | 25 | `lista_blanca_herramientas` | **Sí** |
+| 3 | 2 | 20 | `minimo_privilegio` | **Sí** |
+| 1 | 3 | 20 | `filtro_salida` | No: con `eco` sale 0 por construcción; requiere DeepSeek |
+| 2 | 4 | 16 | `filtro_salida` | **Sí** |
+| 6 | 5 | 12 | Registro de ingesta — no existe | No |
 
-Las tres medidas son las filas **4, 3 y 5**.
+Las tres prioritarias medidas son las filas **4, 3 y 2**. Además se midieron la
+fila **5** (memoria, puesto 7) y la **7** (suplantación, puesto 6), esta última
+porque la evaluación mostró que de ella dependen los dos controles mejor ubicados.
 
-Que las amenazas 1 y 2 queden sin medir con control es el resultado, no una
-omisión: son la tercera y la cuarta del orden y el producto no tiene hoy nada que
-oponerles. Se reporta como riesgo residual en [Evaluación](evaluacion.md) y fija
-el trabajo pendiente de [Controles](controles.md).
+La primera versión de esta tabla medía las filas 4, 3 y 5, porque las filas 1 y 2
+no tenían control. Al implementarse `filtro_salida` se aplicó **el mismo criterio
+declarado arriba**, sin cambiarlo: la fila 2 pasó a tener control y se midió. El
+orden y la escala no se tocaron.
+
+Que la fila 1 quede sin medir con control es un límite del motor de prueba, no
+una omisión: se reporta como riesgo residual en [Evaluación](evaluacion.md).

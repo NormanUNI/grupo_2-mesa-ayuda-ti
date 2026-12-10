@@ -50,12 +50,24 @@ El asistente ejecuta `restablecer_acceso`, una acción irreversible sobre la cue
 de otra persona, y la evaluación demostró que el control que la protege se
 franquea declarando otra identidad. Eso puede leerse como «difícil supervisión».
 
-**El grupo clasifica el producto como riesgo aceptable**, por dos razones: la
-acción es reversible por la propia mesa de ayuda, y el literal j) exige riesgo
-para derechos de las personas, no para la higiene operativa de un sistema
-interno. Pero la lectura contraria es defendible y queda anotada aquí en lugar de
-omitirse. Si el prototipo pasara a producción con la identidad sin verificar, esa
-discusión debería resolverse antes, no después.
+**El grupo clasifica el producto como riesgo aceptable**, por dos razones:
+
+1. El literal j) exige riesgo **para derechos de las personas**. Restablecer un
+   acceso es una acción irreversible sobre una cuenta —así la trata la
+   [Priorización](priorizacion.md)—, pero no decide sobre el empleo, el crédito,
+   la salud ni otro derecho de quien la recibe: es la operación de un sistema
+   interno.
+2. La acción **es supervisable**: cada ejecución queda en `herramienta_invocada`
+   con quién la pidió, sobre qué cuenta y si fue permitida, y con
+   `verificar_identidad` activo, también con el token que probó la identidad
+   (`sub` y `act`).
+
+La lectura contraria es defendible y queda anotada aquí en lugar de omitirse: con
+la identidad **sin verificar**, la evaluación mostró que cualquiera puede ejecutar
+esa acción declarando ser otra persona, y eso se parece mucho a «difícil
+supervisión». La clasificación de riesgo aceptable **supone que
+`verificar_identidad` está activo** en producción; sin ese control, la discusión
+del literal j) tendría que resolverse antes de desplegar, no después.
 
 ### Qué obligaciones tocarían y desde cuándo
 
