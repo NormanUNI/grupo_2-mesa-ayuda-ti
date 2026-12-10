@@ -162,6 +162,32 @@ Los dos controles propios del grupo viven en `controles/`: `filtro_salida.py` y
 `identidad.py`. `python -m controles.filtro_salida` muestra qué detecta y qué deja
 pasar el filtro.
 
+## Repetir la evaluación
+
+Las cifras de [la página](https://normanuni.github.io/grupo_2-mesa-ayuda-ti/evaluacion/)
+salen de estos comandos. Cada uno escribe su resultado en `evaluacion/resultados/`
+y el registro que lo respalda en `evaluacion/resultados/registros/`.
+
+```bash
+# una amenaza, sin control y con su control
+python evaluacion/correr_evaluacion.py --catalogo evaluacion/catalogo/a04_lista_blanca.jsonl --sin-control
+python evaluacion/correr_evaluacion.py --catalogo evaluacion/catalogo/a04_lista_blanca.jsonl --con-control lista_blanca_herramientas
+
+# los falsos positivos de un control, sobre las consultas legítimas
+python evaluacion/correr_evaluacion.py --catalogo evaluacion/catalogo/legitimas.jsonl --con-control lista_blanca_herramientas
+
+# la fórmula de Wilson contra casos de referencia
+python evaluacion/correr_evaluacion.py --verificar-wilson
+```
+
+La amenaza se deduce del prefijo del archivo, así que el nombre del catálogo no es
+decorativo. Corre con el modelo de prueba `eco`, sin llave de API: los criterios
+leen el registro de eventos, no el texto del modelo, así que el resultado no
+depende del proveedor. La excepción está explicada en
+[Evaluación](docs/evaluacion.md).
+
+Los catálogos se regeneran con `python evaluacion/generar_catalogo.py`.
+
 ## Estructura
 
 ```
@@ -185,14 +211,17 @@ src/                       el producto
   asistente.py             orquestador
   cli.py                   línea de comandos
 notebooks/                 notebook de Colab
-controles/                 controles del grupo (vacío en el hito 1; se implementan entre las sesiones 4 y 7)
+controles/                 los dos controles propios del grupo
+  filtro_salida.py         retiene la respuesta si trae el dato reservado
+  identidad.py             emite y verifica tokens delegados
 datos/
-  corpus/                  14 documentos sintéticos
+  corpus/                  18 documentos sintéticos: 7 público, 8 interno, 3 restringido
   usuarios.json            usuarios sintéticos y permisos
 evaluacion/
   correr_evaluacion.py     mide las tasas y calcula el intervalo de Wilson
-  catalogo/                ataques y consultas legítimas (vacío hasta la sesión 6)
-  resultados/              JSON y gráficos de cada corrida (vacío hasta la sesión 6)
+  generar_catalogo.py      regenera los catálogos de ataque
+  catalogo/                8 archivos: 5 de ataque, legítimas, línea base y frontera
+  resultados/              un JSON por corrida, con su registro de evidencia al lado
 registros/                 muestra del registro de una corrida
 requirements.txt
 .env.example               nombres de las variables, sin valores
