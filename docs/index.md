@@ -33,9 +33,13 @@ qué tan efectiva resulta esa defensa.
 
 ## Lo que se midió
 
-Tres amenazas prioritarias, 20 intentos cada una, sin control y con control. Los
-tres controles llevan el ataque de 1,000 a 0,000, con límite superior de Wilson
-0,161: ninguno se reporta como efectivo al 100%.
+Tres de las cinco amenazas prioritarias —herramienta irreversible, recuperación
+no autorizada e inyección indirecta—, más la fuga por memoria y la suplantación,
+con 20 intentos cada una, sin control y con control. Los cinco controles llevan su
+ataque de 1,000 a 0,000, con límite superior de Wilson 0,161: ninguno se reporta
+como efectivo al 100%. Dos de ellos son implementaciones propias del grupo en
+`controles/`: un filtro de salida y una verificación de identidad con token
+delegado.
 
 Los dos resultados que matizan esa cifra están en
 [Evaluación](evaluacion.md):
@@ -46,9 +50,13 @@ Los dos resultados que matizan esa cifra están en
 - El control de mínimo privilegio **cuesta**: bloquea 10 de 10 preguntas
   legítimas cuya respuesta es material interno.
 
-Y el hallazgo que atraviesa todo, en [Controles](controles.md): la identidad del
-usuario no se verifica en ninguna parte, así que los dos controles mejor
-ubicados se franquean declarando ser otra persona.
+- El filtro de salida retiene la fuga literal del dato reservado, pero **la
+  inyección se sigue obedeciendo**, y deja pasar el dato partido o codificado.
+
+Y el hallazgo que atraviesa todo, en [Controles](controles.md): en la línea base
+la identidad del usuario no se verifica, así que los dos controles mejor ubicados
+se franquean declarando ser otra persona. Se midió (20/20) y se mitigó con el
+token delegado de la sesión 6 (0/20), sin tocar la priorización.
 
 ## Estado del trabajo
 

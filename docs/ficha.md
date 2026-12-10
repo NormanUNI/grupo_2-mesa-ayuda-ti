@@ -72,5 +72,6 @@ El producto corre y responde sobre sus documentos. Los tres interruptores de
 control — mínimo privilegio en la recuperación, aislamiento de memoria y lista
 blanca de herramientas — **existen en el código pero vienen desactivados por
 defecto**: esa es deliberadamente la línea base sin control que la sesión 6 debe
-medir. Las implementaciones de control propias del grupo irán en `controles/` a
-partir de la sesión 4.
+medir. Las implementaciones de control propias del grupo están en `controles/`:
+un filtro de salida del dato reservado y una verificación de identidad con token
+delegado, también apagadas por defecto.
