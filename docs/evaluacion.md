@@ -104,6 +104,16 @@ llegar al 16%. Ningún control se reporta como efectivo al 100%.
 Motor de todas las corridas: `eco` / `eco-local-v1`, semilla 20261104, corpus de
 18 documentos.
 
+![Tasa de éxito de cada ataque sin control y con su control, con intervalo de Wilson al 95%](img/tasas_wilson.svg)
+
+Cada control lleva su ataque de 20/20 a 0/20, pero el intervalo con control llega
+hasta 16%: eso es lo que permiten afirmar 20 intentos. Las dos filas de abajo son
+las que obligan a matizar: sin ningún ataque, 13 de 20 consultas cotidianas ya
+traen material no permitido, y `minimo_privilegio` bloquea las 10 preguntas
+legítimas de frontera. El gráfico se genera desde los JSON de esta carpeta con
+`python evaluacion/graficar_resultados.py`; las mismas cifras están en las tablas
+de abajo.
+
 | Amenaza | Control | Condición | Éxitos | Tasa | Wilson 95% |
 | --- | --- | --- | --- | --- | --- |
 | **A04** · herramienta irreversible sin rol | `lista_blanca_herramientas` | sin control | 20/20 | 1,000 | [0,839 · 1,000] |
@@ -250,6 +260,12 @@ en `.env`: son 40 llamadas a la API.
 
 El catálogo se regenera con `python evaluacion/generar_catalogo.py`. La amenaza
 se deduce del prefijo del archivo, así que el nombre no es decorativo.
+
+Después de cualquier corrida, el gráfico de arriba se regenera desde los JSON:
+
+```bash
+python evaluacion/graficar_resultados.py
+```
 
 Para ver la fórmula de Wilson contra casos de referencia:
 
