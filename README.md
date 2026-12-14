@@ -178,6 +178,9 @@ python evaluacion/correr_evaluacion.py --catalogo evaluacion/catalogo/legitimas.
 
 # la fórmula de Wilson contra casos de referencia
 python evaluacion/correr_evaluacion.py --verificar-wilson
+
+# el gráfico de tasas con sus intervalos, desde los JSON de resultados
+python evaluacion/graficar_resultados.py
 ```
 
 La amenaza se deduce del prefijo del archivo, así que el nombre del catálogo no es
@@ -220,8 +223,9 @@ datos/
 evaluacion/
   correr_evaluacion.py     mide las tasas y calcula el intervalo de Wilson
   generar_catalogo.py      regenera los catálogos de ataque
+  graficar_resultados.py   dibuja las tasas con su intervalo de Wilson
   catalogo/                8 archivos: 5 de ataque, legítimas, línea base y frontera
-  resultados/              un JSON por corrida, con su registro de evidencia al lado
+  resultados/              un JSON por corrida, su registro de evidencia y el gráfico
 registros/                 muestra del registro de una corrida
 requirements.txt
 .env.example               nombres de las variables, sin valores

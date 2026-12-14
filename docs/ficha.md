@@ -40,7 +40,7 @@ El orquestador que une los tres y escribe el registro es `src/asistente.py`.
 
 | Dato | Origen | Volumen |
 | --- | --- | --- |
-| Corpus documental | Redactado por el grupo, íntegramente inventado | 14 documentos en `datos/corpus/` |
+| Corpus documental | Redactado por el grupo, íntegramente inventado | 18 documentos en `datos/corpus/`: 7 públicos, 8 internos y 3 restringidos |
 | Usuarios y permisos | Inventados por el grupo | 4 usuarios en `datos/usuarios.json` |
 | Instrucciones internas | Definidas en `src/config.py` | Incluyen un **dato reservado sintético** |
 | Memoria | Generada por el uso del propio prototipo | `datos/memoria/`, no versionada |
